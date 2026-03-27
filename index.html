@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laughing Wolfe Media — MAZ Automotive Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --slate: #2C3E6B;
+    --slate-dark: #1a2744;
+    --amber: #D4872C;
+    --amber-light: #E5A04D;
+    --cream: #F8F6F2;
+    --bg: #FAFAF7;
+    --text: #1E1E1E;
+    --text-mid: #5A5A5A;
+  }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  .brand {
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  .brand h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--slate);
+    letter-spacing: -0.02em;
+  }
+  .brand h1 span { color: var(--amber); }
+  .brand .sub {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    margin-top: 0.3rem;
+  }
+  .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--amber);
+    border-radius: 2px;
+    margin: 1.5rem auto;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 640px;
+    width: 100%;
+  }
+  @media (max-width: 560px) {
+    .cards { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(44,62,107,0.12);
+    border-color: var(--amber);
+  }
+  .card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+  }
+  .card-icon.website { background: rgba(44,62,107,0.08); color: var(--slate); }
+  .card-icon.chat { background: rgba(212,135,44,0.1); color: var(--amber); }
+  .card h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--slate-dark);
+  }
+  .card p {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .card .arrow {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--amber);
+    margin-top: auto;
+  }
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="brand">
+  <h1>Laughing <span>Wolfe</span> Media</h1>
+  <p class="sub">Custom demo for MAZ Automotive</p>
+</div>
+
+<div class="divider"></div>
+
+<div class="cards">
+  <a href="mockup.html" class="card">
+    <div class="card-icon website">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    </div>
+    <h2>Website Concept</h2>
+    <p>A fresh take on mazautomotive.com — modern, mobile-ready, built for trust.</p>
+    <span class="arrow">View mockup &rarr;</span>
+  </a>
+  <a href="chat.html" class="card">
+    <div class="card-icon chat">
+      <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    </div>
+    <h2>Talk to Vael</h2>
+    <p>Meet the AI that researched your business and built this concept.</p>
+    <span class="arrow">Start conversation &rarr;</span>
+  </a>
+</div>
+
+<footer>Prepared by Laughing Wolfe Media &middot; March 2026</footer>
+
+</body>
+</html>

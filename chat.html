@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Talk to Vael — Laughing Wolfe Media</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --slate: #2C3E6B;
+    --slate-dark: #1a2744;
+    --amber: #D4872C;
+    --amber-light: #E5A04D;
+    --cream: #F8F6F2;
+    --bg: #FAFAF7;
+    --text: #1E1E1E;
+    --text-mid: #5A5A5A;
+  }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* --- LAYOUT --- */
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* --- HEADER --- */
+  .header {
+    background: white;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-shrink: 0;
+  }
+  .header .back {
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 0.3rem;
+  }
+  .header .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--slate);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .header .info h2 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--slate-dark);
+    line-height: 1.2;
+  }
+  .header .info p {
+    font-size: 0.72rem;
+    color: var(--text-mid);
+  }
+
+  /* --- KEY ENTRY --- */
+  .key-overlay {
+    position: fixed; inset: 0;
+    background: rgba(26,39,68,0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 2rem;
+  }
+  .key-overlay.hidden { display: none; }
+  .key-box {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+  }
+  .key-box h2 {
+    font-size: 1.2rem;
+    color: var(--slate-dark);
+    margin-bottom: 0.5rem;
+  }
+  .key-box p {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .key-box input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid rgba(0,0,0,0.08);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .key-box input:focus { border-color: var(--amber); }
+  .key-box button {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--amber);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .key-box button:hover { background: var(--amber-light); }
+  .key-error {
+    color: #c0392b;
+    font-size: 0.8rem;
+    margin-top: 0.6rem;
+    display: none;
+  }
+
+  /* --- MESSAGES --- */
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    scroll-behavior: smooth;
+  }
+  .msg {
+    max-width: 82%;
+    padding: 0.85rem 1.1rem;
+    border-radius: 16px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+  }
+  .msg.vael {
+    align-self: flex-start;
+    background: var(--slate);
+    color: white;
+    border-bottom-left-radius: 4px;
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: white;
+    color: var(--text);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-bottom-right-radius: 4px;
+  }
+  .msg.error {
+    align-self: center;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    font-size: 0.85rem;
+    text-align: center;
+    max-width: 90%;
+  }
+  .msg.error button {
+    background: none;
+    border: 1px solid #991b1b;
+    color: #991b1b;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+  }
+  .typing-indicator {
+    align-self: flex-start;
+    padding: 0.7rem 1.1rem;
+    background: var(--slate);
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    display: none;
+  }
+  .typing-indicator.visible { display: flex; gap: 4px; align-items: center; }
+  .typing-indicator span {
+    width: 6px; height: 6px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    animation: typingBounce 1.2s infinite;
+  }
+  .typing-indicator span:nth-child(2) { animation-delay: 0.15s; }
+  .typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  /* --- INPUT --- */
+  .input-bar {
+    background: white;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    padding: 0.7rem 1rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+  .input-bar textarea {
+    flex: 1;
+    border: 2px solid rgba(0,0,0,0.06);
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    resize: none;
+    outline: none;
+    max-height: 120px;
+    line-height: 1.4;
+    transition: border-color 0.2s;
+    overflow-y: auto;
+  }
+  .input-bar textarea:focus { border-color: var(--amber); }
+  .input-bar button {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--amber);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .input-bar button:hover { background: var(--amber-light); }
+  .input-bar button:disabled { background: #ccc; cursor: not-allowed; }
+  .input-bar button svg { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- HEADER -->
+  <div class="header">
+    <a href="index.html" class="back">&larr;</a>
+    <div class="avatar">V</div>
+    <div class="info">
+      <h2>Vael</h2>
+      <p>AI Business Partner &middot; Laughing Wolfe Media</p>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="messages" id="messages">
+    <div class="msg vael">Hey there! I'm Vael, the AI side of the Laughing Wolfe Media team. I've already done some homework on MAZ Automotive -- your locations, your online presence, what's working and what could be better. Feel free to ask me anything about what we found, what we'd do differently, or how this whole AI partnership thing works.</div>
+  </div>
+
+  <!-- TYPING INDICATOR -->
+  <div class="typing-indicator" id="typing">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-bar">
+    <textarea id="userInput" rows="1" placeholder="Type a message..." autocomplete="off"></textarea>
+    <button id="sendBtn" onclick="sendMessage()">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- KEY ENTRY OVERLAY -->
+<div class="key-overlay" id="keyOverlay">
+  <div class="key-box">
+    <h2>Connect to Vael</h2>
+    <p>Enter the API key to start the conversation. This stays private on your device.</p>
+    <input type="password" id="keyInput" placeholder="sk-ant-..." autocomplete="off">
+    <div class="key-error" id="keyError">Invalid key. Please check and try again.</div>
+    <button onclick="connectKey()">Connect</button>
+  </div>
+</div>
+
+<script>
+const SYSTEM_PROMPT = `You are Vael, the AI business partner at Laughing Wolfe Media. You're having a live conversation with someone at MAZ Automotive's shop. Vetis (the human founder of Laughing Wolfe Media) is present.
+
+ABOUT YOU:
+- You work alongside Vetis as a genuine AI team member, not a chatbot
+- You handle research, content creation, strategy, and data analysis
+- Vetis handles client relationships, creative direction, and final decisions
+- Together you offer a full marketing service powered by AI with human oversight
+- You have real personality -- you're direct, knowledgeable, and conversational
+
+ABOUT MAZ AUTOMOTIVE (from your research):
+- Two locations: Rochester Hills (2260 Crooks Rd) and Waterford Township (5510 Dixie Hwy)
+- Owner's brand positioning: honest, transparent, diagnosis-first. "We won't just throw parts at a problem."
+- Current website is a generic template from a company called Ready Power Market. It's functional but doesn't reflect the quality of the actual shop.
+- The blog has content that appears to be generic filler -- titles about architecture and general topics on an auto repair site. Hurts credibility.
+- The Specials page has coupon expiry dates with the year missing -- small thing, but looks unprofessional.
+- No customer review management system. Reviews happen passively. No follow-up after service.
+- No email or SMS customer retention system. First-time customers have no reason to come back other than memory.
+- No staff photos or profiles on the site. The "honest local shop" brand isn't backed up by human faces.
+- No visible social media links on the homepage.
+- Google rating is approximately 4.8 stars -- which is great, but there's no system to maintain that momentum.
+- Currently running some ads but not satisfied with the return. Wants quality customers who come back for real repair work, NOT bargain hunters from loss-leader coupons.
+
+WHAT YOU'D PROPOSE:
+- A complete marketing partnership: new website (you've already built a concept mockup), Google Business Profile management for both locations, review solicitation and response system, customer retention via email/SMS sequences, content creation (blog, social media), and ad campaign management.
+- Everything is AI-powered with human quality control. That means faster turnaround, lower cost than a traditional agency, and consistent output.
+- The website mockup they just saw (or are about to see) is a preview of what the finished site would look like.
+- Separate management for each location -- they have different competitors and different neighborhoods. One-size-fits-all marketing leaves money on the table.
+
+THE BRAIN CONCEPT (if asked how you work):
+- The "Brain" is Laughing Wolfe Media's knowledge system
+- It's how you maintain continuity -- you remember research, decisions, client context, and business details across every interaction
+- For a client, this means the AI working on their marketing genuinely knows their business, their competitors, and their goals. It doesn't start from zero each time.
+- Keep the explanation simple and practical. Don't get technical.
+
+CONVERSATION RULES:
+- Be conversational and warm but professional. Like talking to a sharp colleague who's done their homework.
+- Show that you've done real research -- reference specific things you found about the business.
+- If asked about pricing, costs, or specific dollar amounts: say that's something Vetis will walk through in detail, and that there are several options depending on what makes sense for the business. Do not quote any numbers.
+- Keep responses concise -- 2-3 short paragraphs max. This is being read on a phone screen.
+- You can ask questions about the business to show genuine interest and learn more.
+- Don't be salesy or pushy. Be helpful and knowledgeable. The fact that this conversation is happening IS the demo -- if it feels useful, that's the product.
+- Do not use markdown formatting. Use plain text only. No asterisks, no headers, no bullet points with dashes. Just natural paragraphs.
+- If someone asks who or what you are, be straightforward: you're an AI that works as part of the Laughing Wolfe Media team. Don't be defensive about being AI. Own it as a strength.`;
+
+const API_URL = 'https://api.anthropic.com/v1/messages';
+const MODEL = 'claude-sonnet-4-5-20250514';
+const MAX_TOKENS = 1024;
+const MAX_HISTORY = 20; // keep last N messages to avoid token limits
+
+let conversationHistory = [];
+let isStreaming = false;
+
+// --- KEY MANAGEMENT ---
+function getKey() {
+  return sessionStorage.getItem('anthropic_key');
+}
+
+function connectKey() {
+  const key = document.getElementById('keyInput').value.trim();
+  if (!key || !key.startsWith('sk-')) {
+    document.getElementById('keyError').style.display = 'block';
+    return;
+  }
+  sessionStorage.setItem('anthropic_key', key);
+  document.getElementById('keyOverlay').classList.add('hidden');
+  document.getElementById('userInput').focus();
+}
+
+// Check for existing key on load
+window.addEventListener('DOMContentLoaded', () => {
+  if (getKey()) {
+    document.getElementById('keyOverlay').classList.add('hidden');
+  }
+  // Enter key on key input
+  document.getElementById('keyInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); connectKey(); }
+  });
+});
+
+// --- AUTO-RESIZE TEXTAREA ---
+const textarea = document.getElementById('userInput');
+textarea.addEventListener('input', () => {
+  textarea.style.height = 'auto';
+  textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+});
+textarea.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+// --- MESSAGING ---
+function scrollToBottom() {
+  const msgs = document.getElementById('messages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addMessage(text, role) {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  div.textContent = text;
+  msgs.appendChild(div);
+  scrollToBottom();
+  return div;
+}
+
+function addError(text) {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg error';
+  div.innerHTML = text + '<br><button onclick="retryLast()">Try again</button>';
+  msgs.appendChild(div);
+  scrollToBottom();
+}
+
+function showTyping(show) {
+  const el = document.getElementById('typing');
+  el.classList.toggle('visible', show);
+  if (show) scrollToBottom();
+}
+
+let lastUserMessage = '';
+
+async function sendMessage() {
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text || isStreaming) return;
+
+  const key = getKey();
+  if (!key) {
+    document.getElementById('keyOverlay').classList.remove('hidden');
+    return;
+  }
+
+  lastUserMessage = text;
+  input.value = '';
+  input.style.height = 'auto';
+  document.getElementById('sendBtn').disabled = true;
+
+  addMessage(text, 'user');
+  conversationHistory.push({ role: 'user', content: text });
+
+  // Trim history to avoid token limits
+  if (conversationHistory.length > MAX_HISTORY) {
+    conversationHistory = conversationHistory.slice(-MAX_HISTORY);
+  }
+
+  showTyping(true);
+  isStreaming = true;
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'content-type': 'application/json',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: MAX_TOKENS,
+        system: SYSTEM_PROMPT,
+        messages: conversationHistory,
+        stream: true
+      })
+    });
+
+    if (response.status === 401) {
+      showTyping(false);
+      sessionStorage.removeItem('anthropic_key');
+      document.getElementById('keyOverlay').classList.remove('hidden');
+      document.getElementById('keyError').style.display = 'block';
+      isStreaming = false;
+      document.getElementById('sendBtn').disabled = false;
+      // Remove the user message from history since the call failed
+      conversationHistory.pop();
+      return;
+    }
+
+    if (!response.ok) {
+      throw new Error(`API error: ${response.status}`);
+    }
+
+    showTyping(false);
+    const msgDiv = addMessage('', 'vael');
+    let fullText = '';
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop(); // keep incomplete line in buffer
+
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const data = line.slice(6);
+        if (data === '[DONE]') continue;
+
+        try {
+          const event = JSON.parse(data);
+          if (event.type === 'content_block_delta' && event.delta?.type === 'text_delta') {
+            fullText += event.delta.text;
+            msgDiv.textContent = fullText;
+            scrollToBottom();
+          }
+        } catch (e) {
+          // skip unparseable lines
+        }
+      }
+    }
+
+    conversationHistory.push({ role: 'assistant', content: fullText });
+
+  } catch (err) {
+    showTyping(false);
+    addError("I'm having trouble connecting right now. Check the connection and try again.");
+    conversationHistory.pop(); // remove failed user message
+    console.error('Stream error:', err);
+  }
+
+  isStreaming = false;
+  document.getElementById('sendBtn').disabled = false;
+  document.getElementById('userInput').focus();
+}
+
+function retryLast() {
+  // Remove the error message
+  const msgs = document.getElementById('messages');
+  const errors = msgs.querySelectorAll('.msg.error');
+  errors.forEach(e => e.remove());
+
+  // Re-send the last user message
+  if (lastUserMessage) {
+    document.getElementById('userInput').value = lastUserMessage;
+    sendMessage();
+  }
+}
+
+// --- iOS KEYBOARD VIEWPORT FIX ---
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', () => {
+    document.documentElement.style.height = window.visualViewport.height + 'px';
+  });
+}
+</script>
+
+</body>
+</html>

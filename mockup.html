@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAZ Automotive — Honest Auto Repair in Rochester Hills & Waterford</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --slate: #2C3E6B;
+    --slate-dark: #1a2744;
+    --amber: #D4872C;
+    --amber-light: #E5A04D;
+    --cream: #F8F6F2;
+    --bg: #FAFAF7;
+    --text: #1E1E1E;
+    --text-mid: #5A5A5A;
+    --sage: #4A7C59;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif { font-family: 'Instrument Serif', Georgia, serif; }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--slate-dark);
+    padding: 0.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: rgba(248,246,242,0.6);
+  }
+  .topbar a { color: var(--amber); text-decoration: none; font-weight: 600; }
+  .topbar-locations { display: flex; gap: 2rem; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0.9rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  nav .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--slate);
+    letter-spacing: -0.02em;
+  }
+  nav .logo span { color: var(--amber); }
+  nav ul { list-style: none; display: flex; gap: 1.8rem; }
+  nav ul li a {
+    color: var(--text-mid); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--slate); }
+  .nav-cta {
+    background: var(--amber);
+    color: white !important;
+    padding: 0.55rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--amber-light); }
+
+  /* HERO — split layout, not centered banner */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 85vh;
+    overflow: hidden;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 4rem 4rem 6rem;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(74, 124, 89, 0.1);
+    color: var(--sage);
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 4vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--slate-dark);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    color: var(--amber);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    max-width: 480px;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .btn {
+    display: inline-block; padding: 0.9rem 2rem;
+    border-radius: 8px; font-weight: 600;
+    font-size: 0.95rem; text-decoration: none;
+    transition: all 0.2s; cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .btn-primary { background: var(--amber); color: white; border-color: var(--amber); }
+  .btn-primary:hover { background: var(--amber-light); border-color: var(--amber-light); }
+  .btn-outline { background: transparent; color: var(--slate); border-color: var(--slate); }
+  .btn-outline:hover { background: var(--slate); color: white; }
+  .hero-proof {
+    display: flex; gap: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+  .hero-stat { text-align: left; }
+  .hero-stat strong {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--slate);
+    font-weight: 700;
+  }
+  .hero-stat span {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .hero-image {
+    background: linear-gradient(135deg, rgba(58,74,106,0.3) 0%, rgba(44,62,107,0.5) 100%),
+                url('hero-shop.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* PROCESS — the "how we work" differentiator */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    color: var(--slate-dark);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .section-subtitle {
+    color: var(--text-mid);
+    font-size: 1.05rem;
+    margin-bottom: 3rem;
+    max-width: 600px;
+  }
+
+  .process { background: var(--cream); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-step {
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+  }
+  .process-step::after {
+    content: '→';
+    position: absolute;
+    right: -0.5rem;
+    top: 2.5rem;
+    font-size: 1.5rem;
+    color: var(--amber);
+    font-weight: 700;
+  }
+  .process-step:last-child::after { display: none; }
+  .step-num {
+    display: inline-flex;
+    width: 40px; height: 40px;
+    align-items: center; justify-content: center;
+    background: var(--slate);
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  .process-step h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+  }
+  .process-step p {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  /* TRUST — story-driven, not bullet-point */
+  .trust { background: var(--bg); }
+  .trust-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .trust-text h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--slate-dark);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+  .trust-text h2 em {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    color: var(--amber);
+  }
+  .trust-story {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  .trust-promise {
+    background: var(--cream);
+    border-left: 3px solid var(--amber);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .trust-promise strong { color: var(--slate); }
+  .trust-photo-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0.8rem;
+    height: 400px;
+  }
+  .trust-img {
+    background: linear-gradient(135deg, #3a4a6a 0%, #2C3E6B 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.75rem;
+    font-style: italic;
+    padding: 1rem;
+    text-align: center;
+  }
+  .trust-img.tall { grid-row: span 2; }
+
+  /* SERVICES — compact, not the centerpiece */
+  .services { background: var(--cream); }
+  .services-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .service-tag {
+    background: white;
+    border: 1px solid rgba(44, 62, 107, 0.1);
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--slate);
+    transition: all 0.2s;
+  }
+  .service-tag:hover {
+    background: var(--slate);
+    color: white;
+    border-color: var(--slate);
+  }
+  .services-note {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+  }
+  .services-note a { color: var(--amber); font-weight: 600; text-decoration: none; }
+
+  /* REVIEWS — with real social proof */
+  .reviews { background: var(--bg); }
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+  }
+  .reviews-aggregate {
+    text-align: right;
+  }
+  .reviews-score {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--slate);
+    line-height: 1;
+  }
+  .reviews-stars { color: var(--amber); font-size: 1.1rem; }
+  .reviews-count { font-size: 0.85rem; color: var(--text-mid); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .review-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.8rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .review-card .review-stars { margin-bottom: 0.8rem; }
+  .review-text {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .review-author {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-mid);
+  }
+  .review-source { font-weight: 400; color: var(--sage); }
+
+  /* LOCATIONS */
+  .locations { background: var(--cream); }
+  .locations-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .location-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .location-card h3 {
+    color: var(--slate);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .location-card p {
+    color: var(--text-mid);
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+  .location-phone {
+    color: var(--amber);
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 0.8rem;
+  }
+  .location-hours {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    font-size: 0.88rem;
+    color: var(--text-mid);
+  }
+  .location-map {
+    margin-top: 1rem;
+    height: 120px;
+    background: #e8e6e0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-mid);
+    font-size: 0.8rem;
+    font-style: italic;
+  }
+
+  /* CTA — warm, not corporate */
+  .cta {
+    background: var(--slate);
+    text-align: center;
+    padding: 5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 120%, rgba(212, 135, 44, 0.12) 0%, transparent 60%);
+  }
+  .cta .container { position: relative; }
+  .cta h2 {
+    color: var(--cream);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .cta h2 em {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    color: var(--amber);
+  }
+  .cta p {
+    color: rgba(248, 246, 242, 0.65);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+  }
+  .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-cta-primary {
+    background: var(--amber); color: white;
+    padding: 1rem 2.5rem; border-radius: 8px;
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .btn-cta-primary:hover { background: var(--amber-light); }
+  .btn-cta-secondary {
+    background: transparent;
+    color: var(--cream);
+    border: 2px solid rgba(248,246,242,0.3);
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .btn-cta-secondary:hover { border-color: var(--cream); }
+
+  /* FOOTER */
+  footer {
+    background: var(--slate-dark);
+    padding: 2.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(248, 246, 242, 0.35);
+    font-size: 0.82rem;
+  }
+  footer a { color: rgba(248,246,242,0.5); text-decoration: none; }
+  footer a:hover { color: var(--amber); }
+  .footer-links { display: flex; gap: 1.5rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 6rem 2rem 3rem; }
+    .hero-image { min-height: 300px; }
+    .trust-layout { grid-template-columns: 1fr; }
+    .trust-photo-area { height: 250px; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-step::after { display: none; }
+    .locations-grid { grid-template-columns: 1fr; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    nav ul { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  /* MOCKUP BADGE */
+  .mockup-badge {
+    position: fixed; bottom: 1rem; right: 1rem;
+    background: var(--slate);
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 200;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-locations">
+    <span>Rochester Hills: <a href="tel:2488537137">(248) 853-7137</a></span>
+    <span>Waterford: <a href="tel:2486183539">(248) 618-3539</a></span>
+  </div>
+  <span>Mon–Fri 8am–6pm &middot; Sat 8am–2pm</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">MAZ <span>Automotive</span></div>
+  <ul>
+    <li><a href="#process">How We Work</a></li>
+    <li><a href="#about">Our Promise</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#" class="nav-cta">Book Service</a></li>
+  </ul>
+</nav>
+
+<!-- HERO — split, story-driven -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">Family-Owned &middot; Two Locations</div>
+    <h1>We fix cars.<br>We don't fix <em>invoices.</em></h1>
+    <p class="hero-sub">MAZ Automotive has been doing honest work in Rochester Hills and Waterford for years. We diagnose before we quote, explain before we repair, and charge you for what you need — nothing more.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary">Schedule Service</a>
+      <a href="#" class="btn btn-outline">See Our Process</a>
+    </div>
+    <div class="hero-proof">
+      <div class="hero-stat">
+        <strong>2</strong>
+        <span>Locations</span>
+      </div>
+      <div class="hero-stat">
+        <strong>4.8★</strong>
+        <span>Google Rating</span>
+      </div>
+      <div class="hero-stat">
+        <strong>100%</strong>
+        <span>Diagnosis First</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image"></div>
+</section>
+
+<!-- PROCESS — nobody else shows this -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-label">How We Work</div>
+    <h2 class="section-title">Four steps. No surprises.</h2>
+    <p class="section-subtitle">Every repair follows the same process, every time.</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <h3>You tell us what's going on</h3>
+        <p>Describe the sound, the feeling, the warning light. We listen first.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <h3>We diagnose it</h3>
+        <p>Real diagnostics, not guessing. We find the actual problem before talking money.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <h3>You see the numbers</h3>
+        <p>Clear breakdown. Parts, labor, time. You approve before we touch a wrench.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <h3>We fix it right</h3>
+        <p>Done on time, done correctly. If something doesn't need replacing, we tell you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / ABOUT — story, not bullets -->
+<section class="trust" id="about">
+  <div class="container">
+    <div class="trust-layout">
+      <div class="trust-text">
+        <div class="section-label">Our Promise</div>
+        <h2>We'd rather lose the job<br>than lose your <em>trust.</em></h2>
+        <p class="trust-story">
+          That's not a slogan on a wall. It's a decision we make every day. When a customer
+          comes in expecting a $2,000 repair and the problem turns out to be a $150 fix, we
+          charge them $150. When something doesn't need replacing yet, we say so.
+        </p>
+        <p class="trust-story">
+          We've been doing this long enough to know that the shops who nickel-and-dime
+          people don't last. The ones who tell the truth do. That's the whole business plan.
+        </p>
+        <div class="trust-promise">
+          <strong>The MAZ Standard:</strong> Diagnose before quoting. Explain before repairing.
+          Charge for what's needed. If it doesn't need fixing, we'll tell you.
+        </div>
+      </div>
+      <div class="trust-photo-area">
+        <div class="trust-img tall" style="background: url('mechanic-portrait.jpg') center/cover no-repeat;"><!-- Zach photo placeholder --></div>
+        <div class="trust-img">Clean service bay</div>
+        <div class="trust-img">Team at work</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES — tag cloud, not grid of icons -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-label">What We Work On</div>
+    <h2 class="section-title">If it rolls into the bay, we can handle it.</h2>
+    <p class="section-subtitle">Full-service auto repair at both locations.</p>
+    <div class="services-flex">
+      <span class="service-tag">Engine Diagnostics</span>
+      <span class="service-tag">Brake Systems</span>
+      <span class="service-tag">AC & Heating</span>
+      <span class="service-tag">Oil Changes</span>
+      <span class="service-tag">Electrical</span>
+      <span class="service-tag">Transmission</span>
+      <span class="service-tag">4-Wheel Alignment</span>
+      <span class="service-tag">Timing Belts</span>
+      <span class="service-tag">Cooling Systems</span>
+      <span class="service-tag">Fuel Systems</span>
+      <span class="service-tag">Shocks & Struts</span>
+      <span class="service-tag">Exhaust</span>
+      <span class="service-tag">Steering</span>
+      <span class="service-tag">Preventive Maintenance</span>
+      <span class="service-tag">Pre-Purchase Inspections</span>
+    </div>
+    <p class="services-note">Not sure what you need? <a href="#">Call us</a> or <a href="#">book a diagnostic appointment</a> and we'll figure it out together.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <div>
+        <div class="section-label">What Customers Say</div>
+        <h2 class="section-title">The reviews speak for themselves.</h2>
+      </div>
+      <div class="reviews-aggregate">
+        <div class="reviews-score">4.8</div>
+        <div class="reviews-stars">★★★★★</div>
+        <div class="reviews-count">Based on Google Reviews</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars" style="color: var(--amber);">★★★★★</div>
+        <p class="review-text">"They told me what I actually needed and didn't try to sell me anything extra. Hard to find a shop that does that."</p>
+        <div class="review-author">Mike R. <span class="review-source">— Google</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars" style="color: var(--amber);">★★★★★</div>
+        <p class="review-text">"Came in expecting the worst. They showed me it was a simple fix and charged me accordingly. I'll be back."</p>
+        <div class="review-author">Sarah T. <span class="review-source">— Google</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars" style="color: var(--amber);">★★★★★</div>
+        <p class="review-text">"Best shop in Rochester Hills. Fair prices, honest diagnosis, and they explain everything. My whole family goes here now."</p>
+        <div class="review-author">David K. <span class="review-source">— Google</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations" id="locations">
+  <div class="container">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title">Two shops. One standard.</h2>
+    <p class="section-subtitle" style="margin-bottom: 2rem;">Same honest service at both locations.</p>
+    <div class="locations-grid">
+      <div class="location-card">
+        <h3>Rochester Hills</h3>
+        <p>2260 Crooks Rd</p>
+        <p>Rochester Hills, MI 48309</p>
+        <a href="tel:2488537137" class="location-phone">(248) 853-7137</a>
+        <div class="location-hours">
+          <p>Mon–Fri: 8:00 AM – 6:00 PM</p>
+          <p>Sat: 8:00 AM – 2:00 PM</p>
+          <p>Sun: Closed</p>
+        </div>
+        <div class="location-map">Google Maps embed goes here</div>
+      </div>
+      <div class="location-card">
+        <h3>Waterford Township</h3>
+        <p>5510 Dixie Hwy</p>
+        <p>Waterford Township, MI 48329</p>
+        <a href="tel:2486183539" class="location-phone">(248) 618-3539</a>
+        <div class="location-hours">
+          <p>Mon–Fri: 8:00 AM – 6:00 PM</p>
+          <p>Sat: 8:00 AM – 2:00 PM</p>
+          <p>Sun: Closed</p>
+        </div>
+        <div class="location-map">Google Maps embed goes here</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Ready for a shop that tells you the <em>truth?</em></h2>
+    <p>Schedule service online or call either location. We'll take it from there.</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn-cta-primary">Book an Appointment</a>
+      <a href="tel:2488537137" class="btn-cta-secondary">Call Rochester Hills</a>
+      <a href="tel:2486183539" class="btn-cta-secondary">Call Waterford</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>&copy; 2026 MAZ Automotive. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Specials</a>
+    <a href="#">Blog</a>
+  </div>
+  <span style="font-size: 0.72rem; opacity: 0.5;">Design concept by Brain Studio</span>
+</footer>
+
+<!-- MOCKUP BADGE -->
+<div class="mockup-badge"><a href="index.html" style="color:white;text-decoration:none;">&larr; Back to Demo</a> &middot; DESIGN CONCEPT</div>
+
+</body>
+</html>
